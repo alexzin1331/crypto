@@ -1,0 +1,70 @@
+syntax = "proto3";
+
+package proto;
+
+option go_package = "crypto/gen/go";
+
+service Crypto {
+  rpc AddToken(AddRequest) returns (Empty);
+  rpc DeleteToken(DeleteRequest) returns (Empty);
+  rpc GetTokens(GetRequest) returns (GetResponse);
+  //rpc StreamTokens(StreamTokenRequest) returns (stream TokenUpdate);
+  rpc SubscribeToUpdates(SubscribeRequest) returns (stream TokenUpdate);
+}
+
+message Token {
+  string symbol = 1;
+  double price = 2;
+  double price_change = 3;
+  double volume = 4;
+  double buy_volume = 5;
+  double sell_volume = 6;
+}
+
+message AddRequest {
+  string symbol = 1;
+  int64 user_id = 2;
+}
+
+message DeleteRequest {
+  string symbol = 1;
+  int64 user_id = 2;
+}
+
+message GetResponse {
+  repeated Token tokens = 1;
+}
+
+message TokenUpdate {
+  string symbol = 1;
+  double price = 2;
+  double price_change = 3;
+  double volume = 4;
+  double buy_volume = 5;
+  double sell_volume = 6;
+  int64 timestamp = 7;
+  AnalysisResult analysis = 8;
+}
+
+message AnalysisResult {
+  double max_price_up = 1;
+  double max_price_down = 2;
+  double max_volume_up = 3;
+  double max_volume_down = 4;
+}
+
+message GetRequest {
+  int64 user_id = 1;
+}
+
+message StreamTokenRequest {
+  // ???
+}
+
+message SubscribeRequest {
+  int64 user_id = 1;
+}
+
+message Empty {}
+
+//protoc --go_out=. --go-grpc_out=. crypto/proto/crypto.proto

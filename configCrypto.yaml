@@ -1,0 +1,9 @@
+cryptocurrencies:
+  - BTC
+  - ETH
+  - XRP
+  - LTC
+redis_address: "localhost:6379"
+redis_password: ""
+redis_db: 0
+#redis-server --save "" --appendonly no
